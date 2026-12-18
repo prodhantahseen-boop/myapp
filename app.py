@@ -6,15 +6,15 @@ st.set_page_config(page_title="ML Model App", layout="centered")
 st.title("Model Prediction App")
 st.write("Enter the required inputs below to get a prediction.")
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# 1. Load the model (and scaler if available) using cache
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("knn_model.pkl")
-    # Uncomment the lines below if you have a scaler saved:
-    scaler = joblib.load("scaler.pkl")
+    model = joblib.load(os.path.join(BASE_DIR, "knn_model.pkl"))
+    scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
     return model, scaler
-    
+
+model, scaler = load_artifacts()
 
 
 model, scaler = load_artifacts()
